@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 
-<body class="bg-[#F5F5F5] text-[#111]">
+<body class="bg-[#F5F5F5] text-[#111111]">
 
   <main>
 
@@ -44,7 +44,7 @@
         <a
           href="#"
           aria-label="Shop all best sellers products"
-          class="hidden md:flex items-center gap-2 text-sm font-medium hover:underline"
+          class="hidden md:flex items-center gap-2 text-sm font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Shop All Best Sellers
           <span aria-hidden="true">→</span>
@@ -52,22 +52,24 @@
 
       </header>
 
-      <!-- Swiper -->
+      <!-- Product Slider -->
       <div
         class="swiper productSwiper"
-        aria-label="Best sellers products"
+        aria-label="Best sellers products carousel"
       >
 
-        <div
-          id="productWrapper"
+        <ul
+          id="product-list"
           class="swiper-wrapper"
+          aria-label="List of 10 best selling products"
         >
 
           <!-- Product 1 -->
-          <div class="swiper-slide">
-            <article class="group">
-
-              <div class="relative overflow-hidden rounded-2xl">
+          <li class="swiper-slide product-card">
+            <product-card class="group w-full">
+              
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
 
                 <span
                   class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
@@ -77,12 +79,20 @@
 
                 <img
                   src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
-                  data-primary="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
-                  data-hover="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800"
-                  alt="Wireless headphones"
+                  alt="Wireless headphones front view"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800"
+                  alt="Wireless headphones side view"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+                
               </div>
 
               <div class="pt-4">
@@ -91,10 +101,11 @@
                 </h3>
 
                 <div
-                  class="mt-2 text-sm text-gray-500"
-                  aria-label="Rated 5 out of 5 stars with 1234 reviews"
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 1234 reviews"
                 >
-                  ★★★★★ 1,234 Reviews
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>1,234 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -102,27 +113,38 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
           <!-- Product 2 -->
-          <div class="swiper-slide">
-            <article class="group">
+          <li class="swiper-slide product-card">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   SAVE 15%
                 </span>
 
                 <img
                   src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
-                  data-primary="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
-                  data-hover="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
                   alt="Premium sunglasses"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                  alt="Premium sunglasses"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+
               </div>
 
               <div class="pt-4">
@@ -130,8 +152,12 @@
                   Premium Sunglasses
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 876 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 876 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>876 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -139,27 +165,39 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
           <!-- Product 3 -->
-          <div class="swiper-slide">
-            <article class="group">
+          <li class="swiper-slide product-card">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   NEW
                 </span>
 
                 <img
                   src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
-                  data-primary="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
-                  data-hover="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=800"
-                  alt="Smart watch"
+                  alt="Minimal smart watch"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=800"
+                  alt="Minimal smart watch"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+
               </div>
 
               <div class="pt-4">
@@ -167,8 +205,12 @@
                   Smart Watch
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 991 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 991 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>991 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -176,27 +218,39 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
           <!-- Product 4 -->
-          <div class="swiper-slide">
-            <article class="group">
+          <li class="swiper-slide product-card">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   BEST SELLER
                 </span>
 
                 <img
                   src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
-                  data-primary="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
-                  data-hover="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800"
-                  alt="Running sneakers"
+                  alt="Classic running sneakers"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800"
+                  alt="Classic running sneakers"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+
               </div>
 
               <div class="pt-4">
@@ -204,8 +258,12 @@
                   Running Sneakers
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 1,840 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 1840 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>1,840 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -213,29 +271,39 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-          <!-- Product 5 to 10 -->
-          <!-- Add class mobile-hidden -->
+          <!-- Product 5 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
 
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-              <div class="relative overflow-hidden rounded-2xl">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   BEST SELLER
                 </span>
 
                 <img
                   src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800"
-                  data-primary="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800"
-                  data-hover="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=800"
-                  alt="Vintage camera"
+                  alt="Vintage camera collection"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=800"
+                  alt="Vintage camera collection"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+
               </div>
 
               <div class="pt-4">
@@ -243,8 +311,12 @@
                   Vintage Camera
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 1,542 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 1542 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>1,542 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -252,36 +324,52 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
+          <!-- Product 6 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   SAVE 20%
                 </span>
 
                 <img
-                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
-                  data-primary="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
-                  data-hover="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=800"
-                  alt="Smart watch"
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
+                  alt="Wireless headphones pro"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800"
+                  alt="Wireless headphones pro"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
 
               </div>
 
               <div class="pt-4">
                 <h3 class="text-[16px] font-semibold uppercase">
-                  Smart Watch
+                  Wireless Headphones Pro
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 991 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 2845 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>2,845 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -289,73 +377,52 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
+          <!-- Product 7 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   NEW
                 </span>
 
                 <img
-                  src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=800"
-                  data-primary="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=800"
-                  data-hover="https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?w=800"
-                  alt="Cap"
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+                  alt="Classic running sneakers"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
-
-              </div>
-
-              <div class="pt-4">
-                <h3 class="text-[16px] font-semibold uppercase">
-                  Forest Green Cap
-                </h3>
-
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 654 Reviews
-                </div>
-
-                <p class="mt-3 text-[16px] font-semibold">
-                  $104.95
-                </p>
-              </div>
-
-            </article>
-          </div>
-
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
-
-              <div class="relative overflow-hidden rounded-2xl">
-
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
-                  NEW
-                </span>
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
 
                 <img
-                  src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
-                  data-primary="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
-                  data-hover="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
-                  alt="Travel bag"
+                  src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800"
+                  alt="Classic running sneakers"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
 
               </div>
 
               <div class="pt-4">
                 <h3 class="text-[16px] font-semibold uppercase">
-                  Travel Bag
+                  Classic Sneakers
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 1,355 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 1840 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>1,840 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -363,36 +430,52 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
+          <!-- Product 8 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   BEST SELLER
                 </span>
 
                 <img
-                  src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800"
-                  data-primary="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800"
-                  data-hover="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
-                  alt="Water bottle"
+                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
+                  alt="Minimal smart watch with black strap"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=800"
+                  alt="Minimal smart watch with black strap"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
 
               </div>
 
               <div class="pt-4">
                 <h3 class="text-[16px] font-semibold uppercase">
-                  Hike Bottle
+                  Minimal Smart Watch
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 876 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 991 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>991 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -400,36 +483,52 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-          <div class="swiper-slide mobile-hidden">
-            <article class="group">
+          <!-- Product 9 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
 
-              <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
 
-                <span class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold">
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
                   NEW
                 </span>
 
                 <img
-                  src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800"
-                  data-primary="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800"
-                  data-hover="https://images.unsplash.com/photo-1503342217505-b0a15ec3261?w=800"
-                  alt="T-shirt"
+                  src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
+                  alt="Premium sunglasses"
                   loading="lazy"
-                  class="product-image w-full aspect-square object-cover rounded-2xl"
-                />
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=800"
+                  alt="Premium sunglasses"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
 
               </div>
 
               <div class="pt-4">
                 <h3 class="text-[16px] font-semibold uppercase">
-                  Nature T-Shirt
+                  Premium Sunglasses
                 </h3>
 
-                <div class="mt-2 text-sm text-gray-500">
-                  ★★★★★ 2,045 Reviews
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 741 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>741 Reviews</span>
                 </div>
 
                 <p class="mt-3 text-[16px] font-semibold">
@@ -437,10 +536,63 @@
                 </p>
               </div>
 
-            </article>
-          </div>
+            </product-card>
+          </li>
 
-        </div>
+          <!-- Product 10 -->
+          <li class="swiper-slide product-card mobile-hidden">
+            <product-card class="group w-full">
+
+              <div class="relative aspect-square overflow-hidden rounded-2xl">
+
+                <a href="#" class="absolute w-[100%] h-[100%] z-10"></a>
+
+                <span
+                  class="absolute top-3 left-3 z-10 bg-white border border-gray-200 rounded-full px-3 py-1 text-[10px] font-semibold"
+                >
+                  BEST SELLER
+                </span>
+
+                <img
+                  src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
+                  alt="Outdoor travel backpack"
+                  loading="lazy"
+                  tabindex="0"
+                  class="primary-image absolute inset-0 w-full h-full object-cover"
+                >
+
+                <img
+                  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                  alt="Outdoor travel backpack"
+                  loading="lazy"
+                  tabindex="0"
+                  class="secondary-image absolute inset-0 w-full h-full object-cover opacity-0"
+                >
+
+              </div>
+
+              <div class="pt-4">
+                <h3 class="text-[16px] font-semibold uppercase">
+                  Outdoor Backpack
+                </h3>
+
+                <div
+                  class="mt-2 text-sm text-gray-600"
+                  aria-label="Rated 5 out of 5 stars from 1355 reviews"
+                >
+                  <span aria-hidden="true">★★★★★</span>
+                  <span>1,355 Reviews</span>
+                </div>
+
+                <p class="mt-3 text-[16px] font-semibold">
+                  $104.95
+                </p>
+              </div>
+
+            </product-card>
+          </li>
+
+        </ul>
 
         <!-- Desktop Scrollbar -->
         <div
@@ -450,28 +602,28 @@
 
       </div>
 
-      <!-- Mobile Button -->
+      <!-- Mobile Show More -->
       <div class="mt-8 md:hidden">
 
         <button
           id="showMoreBtn"
           type="button"
           aria-expanded="false"
-          aria-controls="productWrapper"
+          aria-controls="product-list"
           class="
             w-full
             rounded-full
             bg-black
             text-white
             py-4
+            px-6
             text-[16px]
             font-semibold
             transition
             hover:opacity-90
-            focus:outline-none
-            focus:ring-2
-            focus:ring-black
-            focus:ring-offset-2
+            focus-visible:outline
+            focus-visible:outline-2
+            focus-visible:outline-offset-2
           "
         >
           Show More

@@ -12,7 +12,7 @@ body {
 }
 
 /* ==========================================
-   Product Image Hover
+   Product Image
 ========================================== */
 
 .product-image {
@@ -21,8 +21,36 @@ body {
     opacity 0.3s ease;
 }
 
-.product-image:hover {
+.product-card:hover .primary-image,
+.product-card:focus-within .primary-image {
+  opacity: 0;
+}
+
+.product-card:hover .secondary-image,
+.product-card:focus-within .secondary-image {
+  opacity: 1;
+}
+
+.product-image:hover,
+.product-image:focus-visible {
   transform: scale(1.03);
+}
+
+.product-image:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Product Card
+========================================== */
+
+.swiper-slide article {
+  height: 100%;
+}
+
+.swiper-slide article:hover {
+  cursor: pointer;
 }
 
 /* ==========================================
@@ -30,18 +58,15 @@ body {
 ========================================== */
 
 @media (min-width: 768px) {
-
   .productSwiper {
     overflow: hidden;
     padding-bottom: 28px;
   }
 
-  /* Exactly 5 cards visible */
   .productSwiper .swiper-slide {
     height: auto;
     display: flex;
   }
-
 }
 
 /* ==========================================
@@ -49,7 +74,6 @@ body {
 ========================================== */
 
 @media (max-width: 767px) {
-
   /* Convert Swiper into Grid */
 
   .productSwiper .swiper-wrapper {
@@ -65,7 +89,7 @@ body {
     margin-right: 0 !important;
   }
 
-  /* Hide products after first 4 */
+  /* Products 5–10 hidden initially */
 
   .mobile-hidden {
     max-height: 0;
@@ -83,14 +107,14 @@ body {
   }
 
   .mobile-hidden.show {
-    max-height: 1000px;
+    max-height: 1200px;
     opacity: 1;
     transform: translateY(0);
 
     pointer-events: auto;
   }
 
-  /* Hide desktop scrollbar on mobile */
+  /* Hide scrollbar on mobile */
 
   .swiper-scrollbar {
     display: none !important;
@@ -98,20 +122,19 @@ body {
 }
 
 /* ==========================================
-   Desktop: Always Show All Products
+   Desktop: Always Show Products
 ========================================== */
 
 @media (min-width: 768px) {
-
   .mobile-hidden {
     max-height: none !important;
     opacity: 1 !important;
     overflow: visible !important;
 
     transform: none !important;
+
     pointer-events: auto !important;
   }
-
 }
 
 /* ==========================================
@@ -121,17 +144,19 @@ body {
 .productSwiper .swiper-scrollbar {
   position: relative !important;
 
-  height: 3px;
-  background: #e5e5e5;
+  margin-top: 24px;
 
-  border-radius: 999px;
+  height: 3px;
+  background: #e5e7eb;
+
+  border-radius: 9999px;
 
   transition:
     height 0.3s ease,
     background 0.3s ease;
 }
 
-/* Requirement: 6px on hover/touch */
+/* Requirement: increase to 6px */
 
 .productSwiper:hover .swiper-scrollbar {
   height: 6px;
@@ -139,7 +164,14 @@ body {
 
 .productSwiper .swiper-scrollbar-drag {
   background: #111111;
-  border-radius: 999px;
+  border-radius: 9999px;
+}
+
+/* Firefox scrollbar fallback */
+
+.productSwiper {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 #e5e7eb;
 }
 
 /* ==========================================
@@ -153,16 +185,42 @@ a:focus-visible {
 }
 
 /* ==========================================
-   Reduce Motion Preference
+   Reduce Motion
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
   * {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
 
-    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 
+  .product-image {
+    transition: none !important;
+  }
+
+  .mobile-hidden {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   High Contrast Support
+========================================== */
+
+@media (prefers-contrast: more) {
+  .swiper-scrollbar-drag {
+    background: #000000;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  .product-image:focus-visible {
+    outline-width: 3px;
+  }
 }
