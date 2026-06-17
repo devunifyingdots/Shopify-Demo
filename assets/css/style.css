@@ -9,48 +9,56 @@ html {
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-family: 'Poppins';
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-family: 'Bebas Neue';
+}
+@font-face {
+    font-family: 'Source Serif Pro';
+    src: url('/assets/css/SourceSerifPro-Bold.woff2') format('woff2'),
+        url('/assets/css/SourceSerifPro-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
 /* ==========================================
-   Product Image
+   Product Image Hover
 ========================================== */
 
-.product-image {
+.custom-best-seller .product-image {
   transition:
     transform 0.3s ease,
     opacity 0.3s ease;
 }
 
-.product-card:hover .primary-image,
-.product-card:focus-within .primary-image {
-  opacity: 0;
-}
-
-.product-card:hover .secondary-image,
-.product-card:focus-within .secondary-image {
-  opacity: 1;
-}
-
-.product-image:hover,
-.product-image:focus-visible {
+.custom-best-seller .product-image:hover {
   transform: scale(1.03);
 }
 
-.product-image:focus-visible {
-  outline: 2px solid #111111;
-  outline-offset: 2px;
+.custom-best-seller .product-card:hover .primary-image,
+.custom-best-seller .product-card:focus-within .primary-image {
+  opacity: 0;
 }
 
-/* ==========================================
-   Product Card
-========================================== */
-
-.swiper-slide article {
-  height: 100%;
+.custom-best-seller .product-card:hover .secondary-image,
+.custom-best-seller .product-card:focus-within .secondary-image {
+  opacity: 1;
 }
 
-.swiper-slide article:hover {
-  cursor: pointer;
+.custom-best-seller .productSwiper .swiper-slide .product-tag-badge {
+  font-family: var(--font-heading-family);
 }
 
 /* ==========================================
@@ -58,15 +66,18 @@ body {
 ========================================== */
 
 @media (min-width: 768px) {
-  .productSwiper {
-    overflow: hidden;
+
+  .custom-best-seller .productSwiper {
+    overflow: visible;
     padding-bottom: 28px;
   }
 
-  .productSwiper .swiper-slide {
+  /* Exactly 5 cards visible */
+  .custom-best-seller .productSwiper .swiper-slide {
     height: auto;
     display: flex;
   }
+
 }
 
 /* ==========================================
@@ -74,153 +85,111 @@ body {
 ========================================== */
 
 @media (max-width: 767px) {
+
   /* Convert Swiper into Grid */
 
-  .productSwiper .swiper-wrapper {
+  .custom-best-seller .productSwiper .swiper-wrapper {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-
+    gap: 11px;
     transform: none !important;
   }
 
-  .productSwiper .swiper-slide {
+  .custom-best-seller .productSwiper .swiper-slide {
     width: 100% !important;
     margin-right: 0 !important;
   }
 
-  /* Products 5–10 hidden initially */
+  /* Hide products after first 4 */
 
-  .mobile-hidden {
+  .custom-best-seller .mobile-hidden {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-
     transform: translateY(-8px);
-
     transition:
       max-height 0.4s ease,
       opacity 0.3s ease,
       transform 0.3s ease;
-
     pointer-events: none;
   }
 
-  .mobile-hidden.show {
-    max-height: 1200px;
+  .custom-best-seller .mobile-hidden.show {
+    max-height: 1000px;
     opacity: 1;
     transform: translateY(0);
-
     pointer-events: auto;
   }
 
-  /* Hide scrollbar on mobile */
+  /* Hide desktop scrollbar on mobile */
 
-  .swiper-scrollbar {
+  .custom-best-seller .swiper-scrollbar {
     display: none !important;
   }
 }
 
 /* ==========================================
-   Desktop: Always Show Products
+   Desktop: Always Show All Products
 ========================================== */
 
 @media (min-width: 768px) {
-  .mobile-hidden {
+
+  .custom-best-seller .mobile-hidden {
     max-height: none !important;
     opacity: 1 !important;
     overflow: visible !important;
-
     transform: none !important;
-
     pointer-events: auto !important;
   }
+
 }
 
 /* ==========================================
    Swiper Scrollbar
 ========================================== */
 
-.productSwiper .swiper-scrollbar {
+.custom-best-seller .productSwiper .swiper-scrollbar {
   position: relative !important;
-
-  margin-top: 24px;
-
   height: 3px;
-  background: #e5e7eb;
-
-  border-radius: 9999px;
-
+  background: #e5e5e5;
+  border-radius: 999px;
   transition:
     height 0.3s ease,
     background 0.3s ease;
 }
 
-/* Requirement: increase to 6px */
+/* Requirement: 6px on hover/touch */
 
-.productSwiper:hover .swiper-scrollbar {
+.custom-best-seller .productSwiper:hover .swiper-scrollbar {
   height: 6px;
 }
 
-.productSwiper .swiper-scrollbar-drag {
+.custom-best-seller .productSwiper .swiper-scrollbar-drag {
   background: #111111;
-  border-radius: 9999px;
-}
-
-/* Firefox scrollbar fallback */
-
-.productSwiper {
-  scrollbar-width: thin;
-  scrollbar-color: #111111 #e5e7eb;
+  border-radius: 999px;
+  display: block;
 }
 
 /* ==========================================
    Accessibility
 ========================================== */
 
-button:focus-visible,
+.custom-best-seller button:focus-visible,
 a:focus-visible {
   outline: 2px solid #111111;
   outline-offset: 2px;
 }
 
 /* ==========================================
-   Reduce Motion
+   Reduce Motion Preference
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 
   * {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
-  .product-image {
-    transition: none !important;
-  }
-
-  .mobile-hidden {
-    transition: none !important;
-  }
-}
-
-/* ==========================================
-   High Contrast Support
-========================================== */
-
-@media (prefers-contrast: more) {
-  .swiper-scrollbar-drag {
-    background: #000000;
-  }
-
-  button:focus-visible,
-  a:focus-visible,
-  .product-image:focus-visible {
-    outline-width: 3px;
-  }
 }
